@@ -1,0 +1,36 @@
+# Онлайн-аукцион — Backend
+
+GraphQL API для онлайн-аукциона: категории, лоты, регистрация по имени, ставки.
+Работает в паре с React-фронтендом (Vite) и отдаёт SSE-поток обновлений.
+
+## Стек
+
+- **Python 3.11+**
+- **FastAPI** — HTTP-слой
+- **Strawberry GraphQL** — схема `/graphql`
+- **SQLAlchemy 2.0** — ORM (по умолчанию SQLite)
+- **Pydantic Settings** — конфигурация из `.env`
+- **SSE** — поток событий `/sse`
+
+## Структура
+backend/
+├─ main.py запуск FastAPI, CORS, подключение роутеров
+├─ config.py настройки из .env (DATABASE_URL, CORS_ORIGINS)
+├─ requirements.txt зависимости Python
+├─ .env.example шаблон переменных окружения
+├─ models/
+│ └─ init.py таблицы SQLAlchemy: User, Category, Lot, Bid
+└─ routers/
+├─ graphql.py GraphQL-схема: категории, лоты, вход, создание лота, ставка
+└─ sse.py SSE-поток обновлений (/sse)
+
+## Требования
+
+- Python **3.11 или новее** (используется `int | None` синтаксис)
+- pip (или uv / poetry — см. ниже)
+
+## Установка
+
+pip install -r requirements.txt
+
+

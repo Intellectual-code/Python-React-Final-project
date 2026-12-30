@@ -1,8 +1,27 @@
-import os
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from dotenv import load_dotenv
 
-load_dotenv()
+class AppConfig(BaseSettings):
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./auction.db")
-CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    database_url: str = "sqlite:///./auction.db"
+    cors_origins: str = "http://localhost:5173"
+
+    @field_validator("cors_origins")
+    @classmethod
+    def _normalize(cls, value: str) -> str:
+        return ",".join(part.strip() for part in value.split(",") if part.strip())
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        return [origin for origin in self.cors_origins.split(",") if origin]
+
+
+cfg = AppConfig()

@@ -1,5 +1,7 @@
-fastapi>=0.115
-uvicorn[standard]>=0.30
-strawberry-graphql[fastapi]>=0.240
-SQLAlchemy>=2.0
-python-dotenv>=1.0
+fastapi
+uvicorn[standard]
+strawberry-graphql[fastapi]
+sqlalchemy>=2.0
+pydantic>=2
+pydantic-settings
+python-dotenv
